@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Email Generator</title>
+  <script src="script.js" defer></script>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center p-6">
+  <h1 class="text-3xl font-bold mb-6">Email, But Make It Sell 📧</h1>
+
+  <form id="emailForm" class="bg-white p-6 rounded-2xl shadow w-full max-w-lg space-y-4">
+    <div>
+      <label for="product" class="block font-medium mb-1">Product/Offer</label>
+      <input id="product" type="text" required class="w-full border rounded p-2" placeholder="e.g. Eco Sneakers">
+    </div>
+
+    <div>
+      <label for="emailType" class="block font-medium mb-1">Email Type</label>
+      <select id="emailType" class="w-full border rounded p-2">
+        <option>New Launch</option>
+        <option>Sale</option>
+        <option>UGC</option>
+        <option>Testimonial</option>
+        <option>Newsletter</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="tone" class="block font-medium mb-1">Tone</label>
+      <select id="tone" class="w-full border rounded p-2">
+        <option>Friendly</option>
+        <option>Luxe</option>
+        <option>GenZ</option>
+        <option>Corporate</option>
+      </select>
+    </div>
+
+    <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg">
+      Generate Email
+    </button>
+  </form>
+
+  <div id="loading" class="hidden mt-6 text-lg">⏳ Generating...</div>
+
+  <div id="output" class="hidden mt-6 bg-white p-6 rounded-2xl shadow w-full max-w-2xl transition-opacity duration-500 opacity-0">
+    <h2 class="text-xl font-bold mb-4">Generated Email</h2>
+
+    <div class="mb-4">
+      <h3 class="font-semibold">Subject Lines:</h3>
+      <ul id="subjectLines" class="list-disc ml-6 space-y-2"></ul>
+    </div>
+
+    <div class="mb-4">
+      <h3 class="font-semibold">Email Body:</h3>
+      <p id="emailBody" class="bg-gray-50 p-3 rounded"></p>
+      <button id="copyBody" class="mt-2 px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">Copy Body</button>
+    </div>
+
+    <div class="mb-4">
+      <h3 class="font-semibold">Suggested Image:</h3>
+      <p id="imageSuggestion" class="italic text-gray-600"></p>
+    </div>
+
+    <div class="flex space-x-3 mt-4">
+      <button id="regenerate" class="px-4 py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700">Regenerate</button>
+      <button id="shareTwitter" class="px-3 py-2 bg-[#1DA1F2] text-white rounded-lg hover:bg-blue-500">Share on Twitter/X</button>
+      <button id="shareLinkedIn" class="px-3 py-2 bg-[#0077B5] text-white rounded-lg hover:bg-blue-700">Share on LinkedIn</button>
+    </div>
+  </div>
+
+  <!-- Click sound -->
+  <audio id="clickSound" src="click.mp3" preload="auto"></audio>
+</body>
+</html>
